@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="AI UX Atlas：从需求、设计决定到 Figma、验证与知识复用的交互设计流程图谱。包含开源工作流研究、一手资料和可操作的合成状态演练。">
+  <meta property="og:title" content="AI UX Atlas · 交互设计工作流图谱">
+  <meta property="og:description" content="让每一次设计决定，都有来路、有去处。探索八个职责、模型路由、开源方案与证据层级。">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>AI UX Atlas · 交互设计工作流图谱</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="navigation">
+    <div class="nav-inner">
+      <a href="#top" class="wordmark" aria-label="AI UX Atlas 首页">AI UX <span>Atlas</span><i aria-hidden="true"></i></a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr-only">打开导航菜单</span></button>
+      <nav id="nav-links" aria-label="主要导航">
+        <a href="#workflow">设计流程</a><a href="#models">模型路由</a><a href="#playground">状态演练</a><a href="#research">开源研究</a><a href="#evidence">验证边界</a>
+      </nav>
+      <a class="nav-cta" href="#brief">获取任务书</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero section-shell" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow">AI × INTERACTION DESIGN</p>
+      <h1 id="hero-title">让交互设计，<br><span>形成真正的闭环。</span></h1>
+      <p class="hero-description">从原始需求到可编辑设计，再回到下一次判断。<br class="desktop-break">把 AI 放进完整的工作流程，把决定与证据留在人手中。</p>
+      <div class="hero-actions"><a href="#workflow" class="button button-blue">探索设计流程 <span aria-hidden="true">↓</span></a><a href="#playground" class="text-link">试试状态演练 <span aria-hidden="true">↗</span></a></div>
+      <div class="flow-preview" aria-label="可交互的八职责流程预览">
+        <div class="preview-topline"><span><i class="blue-dot"></i> 从一个问题，到一份有依据的交付</span><span class="preview-hint">选择任一环节，查看它的职责</span></div>
+        <ol id="hero-flow" class="hero-flow"></ol>
+        <div class="preview-detail" id="hero-detail" aria-live="polite"></div>
+        <div class="preview-bottom"><span><i class="gate-dot"></i> 四个决定，由人确认</span><span>需求确认 <b>→</b> 方案选择 <b>→</b> 设计确认 <b>→</b> 内部交付</span></div>
+      </div>
+      <p class="hero-footnote">公开方法图谱 · 静态网站 · 浏览器合成演示<br><span>本站不会连接或操作你的 AI 客户端、Figma 账号或私人资料。</span></p>
+    </section>
+
+    <section class="principle-band" aria-label="设计原则">
+      <div class="section-shell principle-grid"><div><span>01</span><h2>先看原件。<br><em>再让 AI 理解。</em></h2><p>业务意图、批准规则和实现现状，分别记录。</p></div><div><span>02</span><h2>先定义证据。<br><em>再判断完成。</em></h2><p>流程跑通、设计有效与实际省时，各自验证。</p></div><div><span>03</span><h2>按任务路由。<br><em>每次调用都有理由。</em></h2><p>需要第二视角时加入模型，也记录额外负担。</p></div></div>
+    </section>
+
+    <section class="section-shell section-space" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-heading"><div><p class="eyebrow">THE DESIGN WORKFLOW</p><h2 id="workflow-title">八个职责。<br><span>同一条证据链。</span></h2></div><p>每个环节都有明确输入、输出、失败分支与人工停点。<br>按项目依赖组织它们；流程与状态初稿，可以先于方案选择。</p></div>
+      <div class="explorer">
+        <div id="stage-tabs" class="stage-tabs" role="tablist" aria-label="八个设计职责" aria-orientation="vertical"></div>
+        <div id="stage-panel" class="stage-panel" role="tabpanel" tabindex="0"></div>
+      </div>
+      <div class="trace-rail"><div><p class="eyebrow">TRACEABILITY</p><h3>每一次设计决定，都有来路、有去处。</h3></div><ol aria-label="证据关联链"><li>原始来源</li><li>需求 / 规则</li><li>设计决定</li><li>状态 / 页面</li><li>Figma 节点</li><li>测试 / 修复</li><li>复盘</li></ol><button id="copy-flow" class="text-button" type="button">复制这条流程 <span aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <section class="models-section section-space" id="models" aria-labelledby="models-title">
+      <div class="section-shell">
+        <div class="section-heading"><div><p class="eyebrow">ROUTE BY TASK</p><h2 id="models-title">选择任务。<br><span>再选择模型。</span></h2></div><p>下面是任务路由的起点建议，源于工作分解。<br>它们不是性能排名，也不是对当前客户端可用性的承诺。</p></div>
+        <div class="route-picker"><label for="route-task">这一次，你要完成什么？</label><select id="route-task"><option value="requirements">把模糊需求变成可确认的问题</option><option value="flow">梳理流程、权限与异常状态</option><option value="solutions">比较交互方案与取舍</option><option value="review">独立查找设计漏洞</option><option value="production">审查规格的实现逻辑</option><option value="qa">核对设计、节点与验收证据</option></select></div>
+        <div id="route-result" class="route-result" aria-live="polite"></div>
+        <div class="model-signatures" aria-label="模型入口"><span>Codex <small>总控与综合</small></span><span>Gemini <small>流程与多模态候选</small></span><span>Grok <small>独立评审候选</small></span><span>豆包 <small>需求整理候选</small></span><span>ZCode <small>实现逻辑候选</small></span></div>
+        <p class="section-note">本机客户端通常仍使用厂商云服务。既有会员、客户端登录、API 额度与无人值守能力，需要分别确认。Figma 是制作与结构关联工具，不参与模型能力排名。</p>
+      </div>
+    </section>
+
+    <section class="section-shell section-space" id="playground" aria-labelledby="play-title">
+      <div class="section-heading"><div><p class="eyebrow">A SMALL, WORKING EXAMPLE</p><h2 id="play-title">不只画状态。<br><span>亲手触发一次。</span></h2></div><p>一个虚构的双人房间，演示角色权限、就绪、断线与迟到响应。<br><strong>仅在浏览器内模拟</strong>，没有真实网络、计时器或游戏后端。</p></div>
+      <div class="playground">
+        <div class="simulation-main">
+          <div class="sim-header"><div><p class="eyebrow">SYNTHETIC ROOM / TWO PEOPLE</p><h3>双人协作房间</h3></div><span id="room-state" class="state-label"></span></div>
+          <div class="role-switch" role="group" aria-label="切换操作视角"><button type="button" data-role="host" aria-pressed="true">房主视角</button><button type="button" data-role="member" aria-pressed="false">成员视角</button></div>
+          <div class="room-people"><div class="person"><div class="avatar avatar-host" aria-hidden="true">H</div><strong>房主</strong><span id="host-label">拥有开始权限 · 未就绪</span></div><div id="room-connection" class="room-connection" aria-hidden="true"><i></i><i></i><i></i></div><div class="person" id="member-person"><div class="avatar avatar-member" aria-hidden="true">M</div><strong>成员</strong><span id="member-label">尚未加入</span></div></div>
+          <p id="room-message" class="room-message" aria-live="polite"></p>
+          <div class="room-actions"><button type="button" id="sim-invite" class="button button-blue">邀请成员</button><button type="button" id="sim-accept" class="button button-blue">接受邀请</button><button type="button" id="sim-ready" class="button button-blue">准备就绪</button><button type="button" id="sim-start" class="button button-dark">开始协作</button><button type="button" id="sim-retry" class="button button-dark">重试启动</button></div>
+          <div id="sim-feedback" class="sim-feedback" role="status"></div>
+          <div class="attempt-line"><span id="attempt-number">没有启动请求</span><button type="button" id="sim-reset" class="text-button">重置演练</button></div>
+        </div>
+        <div class="simulation-inspector">
+          <h3>给状态机一个信号。</h3><p>这些按钮注入合成事件。界面动作与服务端响应在这里分开。</p>
+          <div class="signal-grid"><button type="button" id="sim-ack">当前请求 ACK</button><button type="button" id="sim-fail">启动失败</button><button type="button" id="sim-disconnect">成员断线</button><button type="button" id="sim-reconnect">成员重连</button><button type="button" id="sim-late">迟到的旧 ACK</button><button type="button" id="sim-duplicate">重复开始指令</button><button type="button" id="sim-revision">切换需求修订</button></div>
+          <details class="sim-rules"><summary>查看本例不变量</summary><ul><li>只有房主可发起开始。</li><li>两人在线且分别确认就绪，才能开始。</li><li>同一轮开始最多保留一个有效请求。</li><li>断线使旧请求失效，迟到 ACK 不可推进新状态。</li><li>重连后重新确认就绪，失败重试使用新请求编号。</li></ul></details>
+          <div class="scenario-actions"><button type="button" id="scenario-normal" class="text-button">演练正常路径 <span aria-hidden="true">↗</span></button><button type="button" id="scenario-late" class="text-button">演练断线与迟到 ACK <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </div>
+      <div class="sim-log"><div><h3>状态与事件记录</h3><span>本页内存记录 · 刷新后清空</span></div><ol id="simulation-log" aria-label="合成事件记录"></ol></div>
+    </section>
+
+    <section class="research-section section-space" id="research" aria-labelledby="research-title">
+      <div class="section-shell">
+        <div class="section-heading"><div><p class="eyebrow">OPEN-SOURCE, WITH CONTEXT</p><h2 id="research-title">先借鉴。<br><span>再决定怎么搭。</span></h2></div><p>本轮重新查看相关 GitHub 热度前 20，并深读选定原件。<br>关注度只是发现线索，适用性与许可仍需逐项判断。</p></div>
+        <div class="research-method"><div><span class="tiny-label">检索日期</span><strong id="research-date">2026-12-13</strong></div><div><span class="tiny-label">查询口径</span><code id="research-query">ai workflow in:name,description archived:false</code></div><div><span class="tiny-label">排序</span><strong>Stars 降序 · 前 20</strong></div><a id="ranking-link" href="https://github.com/search?q=ai+workflow+in%3Aname%2Cdescription+archived%3Afalse&amp;type=repositories&amp;s=stars&amp;o=desc" target="_blank" rel="noopener noreferrer" class="text-link">查看原榜 ↗</a></div>
+        <div class="filter-bar"><label class="search-field"><span class="sr-only">搜索开源项目</span><span aria-hidden="true">⌕</span><input id="repo-search" type="search" placeholder="搜索项目、用途或适配边界"></label><label class="select-field"><span class="sr-only">按项目类别筛选</span><select id="repo-category"><option value="">全部类别</option></select></label><button type="button" id="repo-reset" class="text-button">清除筛选</button></div>
+        <div class="results-heading"><span id="repo-count" role="status"></span><span>许可展示保留“未核验”层级 · 点击可看具体边界</span></div>
+        <div id="repository-list" class="repository-list"></div>
+        <noscript><p class="notice">搜索和交互需要 JavaScript。你也可以下载下方公开研究数据，离线查看全部项目与来源。</p></noscript>
+        <div class="research-foot"><p>20 项是检索发现池。本轮没有安装或运行这些候选仓库；5 项深读以官方 README、许可和规范为依据。LangGraph 是榜外补充，不能冒充本次前 20 的一员。</p><a href="./public-research.json" download="AI-UX-公开研究数据.json" class="text-link">下载公开研究数据 <span aria-hidden="true">↓</span></a></div>
+        <div class="comparison-heading"><p class="eyebrow">WHAT TO ADAPT</p><h3>把有用的机制带回来。</h3></div>
+        <div id="comparison-list" class="comparison-list"></div>
+      </div>
+    </section>
+
+    <section class="section-shell section-space" id="sources" aria-labelledby="sources-title">
+      <div class="section-heading"><div><p class="eyebrow">GO TO THE ORIGINALS</p><h2 id="sources-title">全球一手资料。<br><span>回到方法的源头。</span></h2></div><p>官方工具文档、原作者方法与标准，分别支撑不同问题。<br>适用语境写清楚；一份网页标准不能替代游戏或车载平台验证。</p></div>
+      <div class="source-controls"><label class="search-field"><span class="sr-only">搜索一手资料</span><span aria-hidden="true">⌕</span><input id="source-search" type="search" placeholder="搜索机构、主题或方法"></label><label class="select-field"><span class="sr-only">按资料主题筛选</span><select id="source-category"><option value="">全部主题</option></select></label><button type="button" id="source-reset" class="text-button">清除筛选</button></div>
+      <div class="results-heading"><span id="source-count" role="status"></span><span>一手来源 · 直接链接原文</span></div>
+      <div id="source-list" class="source-list"></div>
+    </section>
+
+    <section class="evidence-section section-space" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-shell">
+        <p class="eyebrow">KNOW WHAT HAS BEEN PROVEN</p>
+        <h2 id="evidence-title">跑通了，<span>还要知道证明了什么。</span></h2>
+        <p class="evidence-intro">把“系统能运行”和“设计值得采用”分开。<br>一层证据，只回答这一层的问题。</p>
+        <div class="historical-record"><div><span class="history-date">历史记录 · 2026-11-07</span><h3>一次合成案例的贯穿联调。</h3><p>历史内部验收记录记载了客户端往返、评审返修、可编辑 Figma 结构与本地持久化检查。全部确认点使用测试身份，不代表用户业务批准。</p></div><div class="history-stats"><div><strong>8</strong><span>合成状态稿</span></div><div><strong>191</strong><span>读回设计节点</span></div><div><strong>15</strong><span>读回原型连线</span></div></div></div>
+        <div id="evidence-levels" class="evidence-levels"></div>
+        <p class="evidence-note">历史数据并非本次客户端在线证明。Figma 连线结构已读回，不代表播放模式逐条操作已经完成。本站的房间演练是独立浏览器模拟，也不补足真实业务、后端多人同步或用户研究的证据。</p>
+      </div>
+    </section>
+
+    <section class="section-shell section-space" id="brief" aria-labelledby="brief-title">
+      <div class="section-heading"><div><p class="eyebrow">ASK FOR DEEPER WORK</p><h2 id="brief-title">把需求问深。<br><span>让交付更可验证。</span></h2></div><p>先确定专家会做什么、看什么、用什么、如何验真。<br>再把它们写成可执行的完整任务书。</p></div>
+      <div class="depth-grid"><article><span>01 / 专家会额外做什么</span><h3>先诊断，再选技术。</h3><p>用真实任务建立人工基线，找出规则缺口和异常；比较单模型与必要组合，提前定义质量与净投入的判定方法。</p></article><article><span>02 / 从哪些原件入手</span><h3>接近未经加工的事实。</h3><p>原始需求和修订、批准规则、组件变量、直接评审意见、接口与错误码、实际构建及缺陷复测。实现现状与业务意图分开。</p></article><article><span>03 / 使用什么方法和工具</span><h3>把判断写成可检查的关系。</h3><p>任务分析、状态机与不变量、DesignSpec、规格与 Figma 节点索引、同题盲评、受控异常、真实用户任务观察和版本化修订。</p></article><article><span>04 / 用什么客观依据验真</span><h3>让每个结论有自己的证据。</h3><p>规则回到授权原件；交互回到正反用例；体验回到目标用户；实现回到真实构建；效率回到同门槛人工对照。</p></article></div>
+      <div class="brief-download"><div><p class="eyebrow">THE FULL TASK BRIEF</p><h3>一份可以直接接着工作的任务书。</h3><p>保留范围、证据、门禁、失败恢复与验收层级。应用前填入本项目的实际条件。</p></div><div class="brief-actions"><button type="button" id="copy-brief" class="button button-blue">复制完整任务书</button><a href="./design-workflow-brief.md" download="AI交互设计工作流-完整任务书.md" class="text-link">下载 Markdown <span aria-hidden="true">↓</span></a></div></div>
+      <details class="full-brief"><summary>展开完整任务书 <span aria-hidden="true">＋</span></summary><pre id="full-brief-text"></pre></details>
+    </section>
+
+    <section class="closing-section">
+      <div class="section-shell"><p class="eyebrow">START WITH ONE REAL TASK</p><h2>从一条真实需求开始。<br><span>让下一次判断，有据可依。</span></h2><p>先跑最小闭环，再用结果决定增加什么。<br>更好的设计流程，需要可追溯的证据，也需要人的判断。</p><a href="#brief" class="button button-blue">带走任务书 <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="footer section-shell"><div><a class="wordmark" href="#top">AI UX <span>Atlas</span><i aria-hidden="true"></i></a><p>交互设计工作流图谱 · 公开方法与合成演示</p></div><div class="footer-links"><a href="./method-and-boundaries.md" download="方法与公开边界.md">方法与公开边界 ↓</a><a href="https://github.com/wulinjun007/ai-ux-workflow-atlas" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="#top">返回顶部 ↑</a></div><p class="footer-small">研究更新 2026-12-13 · 历史合成记录 2026-11-07。无账号接入、无私人项目数据、无真实后端服务。视觉方向参考清晰层级与系统字体原则，与 Apple 及各工具品牌无隶属关系。</p></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
