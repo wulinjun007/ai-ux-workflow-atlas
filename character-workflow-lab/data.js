@@ -4,7 +4,7 @@ window.RESEARCH_DATA = {
     "timezone": "Asia/Shanghai",
     "sample": "原创 8cm 桌面角色摆件：输入脱敏角色 brief；目标输出角色规格、图像与可编辑 3D 原型及成本假设；人工审核权属、制造可行性与预算。各候选实际可做范围不同，目前均未运行此样题。",
     "ranking": "业务适配40、本地远程30、追踪恢复20、维护许可10；人工初筛示意，未知保守扣分。Stars 仅用于同分参考，当前缺失，不做同分排序依据。",
-    "scope": "20 个广义候选包含工作台、框架和 3D 组件，不保证均符合完整条件。Binex 内置双节点演示和 trace 已实测，统一样题与其他关键能力仍待验证。",
+    "scope": "20 个广义候选包含工作台、框架和 3D 组件，不保证均符合完整条件。Binex 内置双节点与 trace 已实测；Local Agent Studio 的本地样题交接实测受限，统一样题整体及其他关键能力仍待验证。",
     "search": "GitHub repositories API 查询 \"agent\" \"workflow\" stars:>100，sort=stars&order=desc&per_page=20；结果是广泛人气基准，不代表此候选排序；额外搜索中英文结合 3D character、workflow、local agent、Blender MCP。"
   },
   "projects": [
@@ -26,11 +26,11 @@ window.RESEARCH_DATA = {
         "total": 75
       },
       "score_reason": "业务 29/40：可做规格整理及人审交接，几何生成须外接。本地远程 23/30：README 明确 Ollama 和 LiteLLM 可接远端，逐节点混用待试。追踪恢复 17/20：README 有 trace、replay 与 SQLite 产物；未证明中断后幂等恢复。维护许可 6/10：MIT；维护与上游依赖可持续性未独立评估。分数是基于有限资料的初筛判断，未知保守扣分。",
-      "version": "已读取该提交的 README：6a9b8e832aa7972ada5c2211d3d326317a9eda18（2026-12-13；未运行该版本。",
+      "version": "已读取该提交的 README：6a9b8e832aa7972ada5c2211d3d326317a9eda18（2026-12-13；未运行该版本）。",
       "verification": "实测受限：v0.8.1 官方 hello 双节点 local://echo 与 trace 读取通过；统一样题、模型调用、人工退回、恢复和防重未测。",
       "evidence": "已读取该固定提交的 README；机制为作者文档所述，未经本机测试。 明列 hello、trace、replay 以及本地存储；replay 不自动证明副作用幂等。 本机实测 binex v0.8.1 hello 的两个 local://echo 节点运行通过，trace 可读，run_52006713146a；未调用模型，不能证明业务流程。",
       "local_remote_data": "本地 Python 与浏览器；模型可指向 Ollama 或远程 API；记录默认存 .binex；远端会接收发送内容。",
-      "source_url": "https://github.com/Alexli18/binex/blob/6a9b8e832aa7972ada5c2211d3d326317a9eda18（2026-12-13/README.md",
+      "source_url": "https://github.com/Alexli18/binex/blob/6a9b8e832aa7972ada5c2211d3d326317a9eda18/README.md",
       "diagram_steps": [
         "输入：角色 brief",
         "项目可承接：本地 DAG 画布；按节点设置模型和 agent；human approve 节点；保存产物、trace、replay。",
@@ -59,11 +59,11 @@ window.RESEARCH_DATA = {
         "total": 70
       },
       "score_reason": "业务 29/40：DAG 节点可分派规格和审查，3D 建模须外接。本地远程 24/30：README 逐 agent 选择 Ollama、OpenAI 或兼容服务。追踪恢复 12/20：README 写明 SSE 事件、SQLite 保存；review gate 在路线图，恢复未证实。维护许可 5/10：许可与维护成熟度尚未核实，README 将产品称 MVP。分数是基于有限资料的初筛判断，未知保守扣分。",
-      "version": "已读取该提交的 README：2fb124436ba071aadd445de155d01e95de471f1a（2026-12-13；未运行该版本。",
+      "version": "已读取该提交的 README：2fb124436ba071aadd445de155d01e95de471f1a（2026-12-13；未运行该版本）。",
       "verification": "实测受限：本机样题在 qwen2.5-coder:7b 上完成规格→审查的两智能体交接，历时约 53.4 秒并保留事件日志；规格输出截断、审查误判未知项，内容验收不通过。远程模型、人工退回和恢复未测。",
       "evidence": "已读取该固定提交的 README；机制为作者文档所述，未经本机测试。 明列 React Flow、逐 agent provider、SSE 与 SQLite；review gate 在路线图。 本机源码提交 2fb124436ba071aadd445de155d01e95de471f1a，Node 22.12.0。",
       "local_remote_data": "本地 Web 与 Node 运行时；Ollama 本地推理或调用远端；agents、workflow、事件存 SQLite。",
-      "source_url": "https://github.com/harishkotra/local-agent-studio/blob/2fb124436ba071aadd445de155d01e95de471f1a（2026-12-13/README.md",
+      "source_url": "https://github.com/harishkotra/local-agent-studio/blob/2fb124436ba071aadd445de155d01e95de471f1a/README.md",
       "diagram_steps": [
         "输入：角色 brief",
         "项目可承接：React Flow 编排 DAG；每个 agent 指定 provider 和模型；SSE 显示执行事件；SQLite 保存状态。",
@@ -92,11 +92,11 @@ window.RESEARCH_DATA = {
         "total": 70
       },
       "score_reason": "业务 29/40：声称以角色节点和 human 节点管理规格与审核，3D 依赖外接。本地远程 23/30：README 列出 Ollama、远端 provider 与 LiteLLM。追踪恢复 14/20：README 声称运行日志、版本和 Replay；恢复及防重未实测。维护许可 4/10：README 写 Apache-2.0；仓库成熟度与实际质量未独立核实。分数是基于有限资料的初筛判断，未知保守扣分。",
-      "version": "已读取该提交的 README：fc9c307977e7e8cb86f342d89c860d37b4644b8b（2026-12-13；未运行该版本。",
+      "version": "已读取该提交的 README：fc9c307977e7e8cb86f342d89c860d37b4644b8b（2026-12-13；未运行该版本）。",
       "verification": "实测受限：源码已获取，setup-dev.sh 因未安装 Rust 提前退出；未启动、未运行样题。",
       "evidence": "已读取该固定提交的 README；机制为作者文档所述，未经本机测试。 明列 Tauri、SQLite、模型供应商和 Debug Replay；真实可用性待测试。 本机源码提交 fc9c307977e7e8cb86f342d89c860d37b4644b8b；缺 Rust。",
       "local_remote_data": "README 称 Tauri 本地桌面 + 本地 sidecar、SQLite；Ollama 或远程 API；实际数据路径和远程传输待核验。",
-      "source_url": "https://github.com/ssnelavala-masstcs/neuralflow/blob/fc9c307977e7e8cb86f342d89c860d37b4644b8b（2026-12-13/README.md",
+      "source_url": "https://github.com/ssnelavala-masstcs/neuralflow/blob/fc9c307977e7e8cb86f342d89c860d37b4644b8b/README.md",
       "diagram_steps": [
         "输入：角色 brief",
         "项目可承接：README 描述桌面画布、Agent/Router/Human 节点、节点日志与 Debug Replay。",
@@ -356,11 +356,11 @@ window.RESEARCH_DATA = {
         "total": 51
       },
       "score_reason": "业务 24/40：可视 agent 流可做文字规格提取，3D 依赖其他工具。本地远程 18/30：模型连接方式需按归档版本逐项核查。追踪恢复 8/20：可见工作流图，运行恢复能力未确认。维护许可 1/10：GitHub 页面标注 2026-08-13 归档，维护分低；许可待核验。分数是基于有限资料的初筛判断，未知保守扣分。",
-      "version": "已读取该提交的 README：9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb（2026-12-13；未运行该版本。",
+      "version": "已读取该提交的 README：9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb（2026-12-13；未运行该版本）。",
       "verification": "源码或文档可见；未本机试跑",
       "evidence": "已读取该固定提交的 README；机制为作者文档所述，未经本机测试。 归档状态来自 GitHub 仓库页面；README 安装命令为历史版本。",
       "local_remote_data": "可本地运行并按提供商配置模型；数据落点及恢复待核验。",
-      "source_url": "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb（2026-12-13/README.md",
+      "source_url": "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb/README.md",
       "diagram_steps": [
         "输入：角色 brief",
         "项目可承接：可视化搭建 AI agent 和工作流。",
