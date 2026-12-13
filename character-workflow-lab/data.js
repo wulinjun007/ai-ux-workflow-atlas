@@ -32,10 +32,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "本地 Python 与浏览器；模型可指向 Ollama 或远程 API；记录默认存 .binex；远端会接收发送内容。",
       "source_url": "https://github.com/Alexli18/binex/blob/6a9b8e832aa7972ada5c2211d3d326317a9eda18/README.md",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：本地 DAG 画布；按节点设置模型和 agent；human approve 节点；保存产物、trace、replay。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "本地画布定义 DAG",
+        "Ollama 或远程接口〔配置〕",
+        "节点产物 → trace / replay",
+        "中断恢复是否防重：待验证"
       ],
       "start_command": "Python 3.11+；python3 -m venv .venv，.venv/bin/pip install binex，.venv/bin/binex hello，.venv/bin/binex trace latest",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：先执行 hello 和 trace，记录两节点输入输出；再将节点内容替换为摆件需求提取与反方审查，保存规格 JSON。3D 网格不在此试跑范围。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -59,16 +59,16 @@ window.RESEARCH_DATA = {
         "total": 70
       },
       "score_reason": "业务 29/40：DAG 节点可分派规格和审查，3D 建模须外接。本地远程 24/30：README 逐 agent 选择 Ollama、OpenAI 或兼容服务。追踪恢复 12/20：README 写明 SSE 事件、SQLite 保存；review gate 在路线图，恢复未证实。维护许可 5/10：许可与维护成熟度尚未核实，README 将产品称 MVP。分数是基于有限资料的初筛判断，未知保守扣分。",
-      "version": "已读取该提交的 README：2fb124436ba071aadd445de155d01e95de471f1a（2026-12-13；未运行该版本）。",
+      "version": "已读取并在本机运行该提交：2fb124436ba071aadd445de155d01e95de471f1a（2026-12-13；远端调用与恢复尚未验证）。",
       "verification": "实测受限：本机样题在 qwen2.5-coder:7b 上完成规格→审查的两智能体交接，历时约 53.4 秒并保留事件日志；规格输出截断、审查误判未知项，内容验收不通过。远程模型、人工退回和恢复未测。",
       "evidence": "已读取该固定提交的 README；机制为作者文档所述，未经本机测试。 明列 React Flow、逐 agent provider、SSE 与 SQLite；review gate 在路线图。 本机源码提交 2fb124436ba071aadd445de155d01e95de471f1a，Node 22.12.0。",
       "local_remote_data": "本地 Web 与 Node 运行时；Ollama 本地推理或调用远端；agents、workflow、事件存 SQLite。",
       "source_url": "https://github.com/harishkotra/local-agent-studio/blob/2fb124436ba071aadd445de155d01e95de471f1a/README.md",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：React Flow 编排 DAG；每个 agent 指定 provider 和模型；SSE 显示执行事件；SQLite 保存状态。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "画布连接两个智能体",
+        "各节点指定模型提供方",
+        "SSE 显示执行事件",
+        "SQLite 存储任务与运行记录"
       ],
       "start_command": "Node 22+：克隆后 npm install，再 npm run dev；打开 http://localhost:3000",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：配置本地 Ollama 节点处理 brief，配置第二个可用 provider 写风险审查，查看 SSE trace 和 SQLite 记录；输出规格与审查意见，不声称已产出网格。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -98,10 +98,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "README 称 Tauri 本地桌面 + 本地 sidecar、SQLite；Ollama 或远程 API；实际数据路径和远程传输待核验。",
       "source_url": "https://github.com/ssnelavala-masstcs/neuralflow/blob/fc9c307977e7e8cb86f342d89c860d37b4644b8b/README.md",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：README 描述桌面画布、Agent/Router/Human 节点、节点日志与 Debug Replay。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "桌面端画布〔README〕",
+        "Agent / Router / Human 节点",
+        "节点日志与 Debug Replay",
+        "本机运行和存储路径：待核验"
       ],
       "start_command": "Rust、Node 22+、pnpm、Python 3.11+、uv；克隆后 ./scripts/setup-dev.sh，随后 ./scripts/dev.sh",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：以 Agent → Human → Output 建图，给本地节点输入 brief，输出规格草稿；按界面尝试重放并记录实际结果，不将重放认定为幂等。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -131,10 +131,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "可本地启动 Web；Ollama 本地推理，其他模型走对应 API；储存目录和断点恢复待确认。",
       "source_url": "https://github.com/langflow-ai/langflow",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：使用节点画布连接 agent、工具和模型；官方文档提供本地 Ollama 组件。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "浏览器搭建节点流",
+        "Ollama 组件 → 本地推理",
+        "Agent / 工具节点传递数据",
+        "出错后恢复方式：待验证"
       ],
       "start_command": "在隔离 Python 环境运行 uv pip install langflow，再 uv run langflow run，打开 http://127.0.0.1:7860；按官方说明先配置管理员密码。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：创建本地 Ollama 节点，输入 brief 并输出规格表；如有可用远程模型，再增加对照节点；记录模型、输入输出和节点错误。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -164,10 +164,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "本地 Docker 服务加浏览器访问；本地模型与远端需要各自配置；数据卷位置视部署配置。",
       "source_url": "https://github.com/langgenius/dify",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：工作流编排与 agent、模型接入；可自托管。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "浏览器访问自托管服务",
+        "工作流选择模型与 Agent",
+        "按节点编排文本处理",
+        "本地模型接入及恢复：待测"
       ],
       "start_command": "按仓库自托管 Docker Compose 快速开始启动，并建立三个业务节点；Docker 依赖和磁盘占用先核验。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：在自托管工作流中建立规格提取与人工审阅节点，记录输出文档；3D 生产留给外部程序。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -197,10 +197,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "可自托管 Web；通过节点接本地或远程服务；产物及执行日志按部署配置保存。",
       "source_url": "https://github.com/n8n-io/n8n",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：可视节点流；AI Agent 可接工具；官方人审可在工具执行前暂停。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "表单或触发节点",
+        "AI Agent 调用工具",
+        "工具执行前暂停人工审批",
+        "执行记录依部署配置保存"
       ],
       "start_command": "按官方自托管安装文档部署；创建人工审核节点，提交脱敏样本并检查执行记录。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：用表单输入 8cm 摆件 brief，增加人工审核和记录步骤；人工批准后输出规格清单，测试拒绝时下游是否停止。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -230,10 +230,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "本地 Web 或桌面；本地模型在本机推理，外接 API 节点有远程传输；产物按配置保存。",
       "source_url": "https://github.com/Comfy-Org/ComfyUI",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：节点图管理图片、3D 等生成工作流；可存 JSON，队列和缓存支持局部执行。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "导入节点图 JSON",
+        "本地模型或 API 节点推理",
+        "队列执行并输出图像 / 资产",
+        "通用 Agent 审核需外接"
       ],
       "start_command": "完成官方 macOS 安装及模型配置后 python main.py；导入本地工作流 JSON。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：选择官方与当前模型兼容的本地工作流，输入角色 brief 或参考图，导出图像；如果选定 3D 节点安装失败则只交图像和日志。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -263,10 +263,9 @@ window.RESEARCH_DATA = {
       "local_remote_data": "支持何种本地部署、模型路由与存储位置需核验。",
       "source_url": "https://github.com/simstudioai/sim",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：仓库描述把业务工作流转换为后台 agent；可视画布能力及具体执行链待按版本核查。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "后台 Agent 处理业务输入〔仓库描述〕",
+        "输出文本规格〔拟试〕",
+        "画布、路由与存储：待核验"
       ],
       "start_command": "打开仓库 Quickstart，按依赖安装后用样本验证节点模型配置和运行记录。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：安装后用业务流程处理 brief 并导出文本规格；逐项记录模型选择与运行历史是否可见，不假定有 3D 输出。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -296,10 +295,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "桌面客户端可运行本地；本地和远程模型需分别配置；数据存储随部署不同。",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：本地优先桌面 agent 与知识工作区，可用来整理角色规格和材料。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "桌面知识工作区",
+        "导入角色资料〔手动〕",
+        "选择模型 → Agent 整理",
+        "跨 Agent 交接及恢复：待核验"
       ],
       "start_command": "安装官方桌面版，创建工作区，导入样本并让 agent 生成角色需求单。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：桌面新建工作区，导入脱敏 brief，生成角色约束清单；检查引用与输出保存，不假设自动模型路由。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -329,10 +328,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "Blender 插件在本机，MCP 客户端和模型推理位置各自决定；文件写入路径需明确配置。",
       "source_url": "https://github.com/ahujasid/mcp-for-blender",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：MCP 将 agent 工具调用转成 Blender 场景操作；支持检查场景、执行 Python。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "本地 Blender 启用插件",
+        "MCP 客户端发工具调用",
+        "检查场景或执行 Blender Python",
+        "保存文件及权限由操作者控制"
       ],
       "start_command": "按 README 安装 Blender addon 与 MCP server，先做只读场景检查，再创建一个测试立方体。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按 README 启动插件后先执行只读场景检查，再在测试文件创建立方体并保存；输出 .blend，而非声称生成完成可量产角色。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -362,10 +361,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "可本地运行并按提供商配置模型；数据落点及恢复待核验。",
       "source_url": "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb/README.md",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：可视化搭建 AI agent 和工作流。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "本地运行历史版本",
+        "画布连接模型与 Agent",
+        "输出工作流结果",
+        "仓库已归档；恢复能力待核验"
       ],
       "start_command": "Node 20+：npm install -g flowise，npx flowise start；浏览器访问 http://localhost:3000。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按历史 README 启动，在隔离环境连接一个测试模型，输入 brief 生成规格草案；只用于机制参考。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -395,10 +394,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "本地或远程部署依开发者选择；状态和模型传输由连接器与存储配置决定。",
       "source_url": "https://github.com/langchain-ai/langgraph",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：使用状态图组织执行步骤和持久执行；可为样题构造人工审核和恢复流程。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "代码定义状态图",
+        "模型 / 工具按图中节点执行",
+        "配置持久化后保存状态",
+        "恢复与副作用防重：需自行设计"
       ],
       "start_command": "按官方示例创建带状态保存的最小图，执行后人为中断并验证恢复。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按官方持久执行示例建立需求→审查图，执行到人工节点后暂停，重启进程测试状态；输出结构化规格和恢复记录。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -428,10 +427,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "工作流放本地 ComfyUI；计算位置与节点和模型有关。",
       "source_url": "https://github.com/Comfy-Org/workflows",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：官方提供可导入本地 ComfyUI 的 JSON 工作流及其模型和节点清单。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "选择官方 JSON 样例",
+        "安装该样例要求的节点与模型",
+        "导入 ComfyUI 执行",
+        "结果与依赖取决于所选样例"
       ],
       "start_command": "安装 ComfyUI 后下载所选流程的本地 JSON，补齐声明的节点与模型并拖到画布。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：在官方目录选一个本地 JSON，安装列出的模型和节点，拖入 ComfyUI，输入角色参考图并保存输出；无匹配流程则记为不可用。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -461,10 +460,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "通常以本地 Web 服务运行；模型推理位置取决于所连服务，持久化视挂载配置。",
       "source_url": "https://github.com/open-webui/open-webui",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：自托管模型交互界面，可作为本地模型和远程模型的人工入口。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "浏览器打开模型界面",
+        "人工选择 Ollama 或远程服务",
+        "模型回复 → 对话记录",
+        "自动路由与恢复：未证实"
       ],
       "start_command": "依官方安装文档启动，连接本地 Ollama 并导入角色样本。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：连接本地 Ollama，输入同一 brief 生成规格清单，保存对话；若配置远端，手工切换同题对照，不标作自动路由。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -494,10 +493,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "运行环境、模型 provider 和状态持久化由用户配置。",
       "source_url": "https://github.com/microsoft/autogen",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：代码定义多个 agent 和消息交接；可参考其示例工作流。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "代码创建多个 Agent",
+        "配置模型与消息交接",
+        "运行示例并查看对话",
+        "可视界面和持久恢复：需另验证"
       ],
       "start_command": "安装依赖并按官方示例构造 planner 和 reviewer 对同一脱敏样本交接。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按仓库示例分别创建规格提取和审查 agent，输入 brief，保存两段消息；记录模型配置和异常，网格由外部工具处理。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -527,10 +526,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "应用由用户部署；本地或远程推理取决于模型适配配置。",
       "source_url": "https://github.com/crewAIInc/crewAI",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：以角色、任务和工具组织多个协作 agent。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "代码定义角色、任务和工具",
+        "配置模型与执行顺序",
+        "Agent 协作生成结果",
+        "记录与恢复能力按版本核验"
       ],
       "start_command": "按仓库 Quickstart 创建两个角色，输入样本并保存两阶段输出。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按官方示例创建规格设计与批评两项任务，输入 brief，保存两段结果和调用记录；不输出虚构的 3D 模型。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -560,10 +559,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "Python 应用可在本机；模型可用性、运行位置以及 trace 目的地依配置与提供商而定。",
       "source_url": "https://github.com/openai/openai-agents-python",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：通过工具、agent 交接与 trace 构造业务代理代码。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "Python 定义 Agent 与工具",
+        "Agent 之间 handoff",
+        "按配置生成 trace",
+        "本地模型兼容及恢复：待验证"
       ],
       "start_command": "遵循官方 Quickstart 建立两个 agent 及 handoff，输入脱敏样本并检查 trace。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按官方 quickstart 创建规格和 reviewer agent，运行 brief 并检查交接 trace；输出文本和记录，不宣称已有 3D。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -593,10 +592,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "推理能否本机运行取决于硬件和安装；远端方案按服务商执行。",
       "source_url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：根据项目提供的图像到 3D 流程生成几何和纹理候选。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "输入角色参考图",
+        "模型生成几何 / 纹理候选",
+        "导出 3D 资产候选",
+        "人工修模、可打印性另验"
       ],
       "start_command": "按官方安装和推理文档准备 GPU 和模型权重，以角色参考图输入并导出网格。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：若满足官方 GPU 环境，按官方示例输入一张角色正面图，导出 3D 候选文件并记录渲染；不满足环境则标未运行。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -626,10 +625,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "计算平台、模型权重与结果落点依实际安装决定。",
       "source_url": "https://github.com/microsoft/TRELLIS",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：结构化 3D 生成研究代码，用输入图像生成 3D 资产候选。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "输入角色参考图",
+        "结构化 3D 模型推理",
+        "输出 3D 资产候选",
+        "硬件、许可与可打印性待核验"
       ],
       "start_command": "按官方安装说明准备环境，以统一角色图运行项目示例并导出可编辑结果。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按官方示例在满足要求的环境输入角色参考图，导出 3D 资产并保留执行日志；无兼容 GPU 时只记录阻碍。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
@@ -659,10 +658,10 @@ window.RESEARCH_DATA = {
       "local_remote_data": "可自托管或使用服务，推理仍在接入模型处；记录落点视部署配置。",
       "source_url": "https://github.com/comet-ml/opik",
       "diagram_steps": [
-        "输入：角色 brief",
-        "项目可承接：集中记录模型调用 trace 并评估 agent 输出，可为样题建立评估记录。",
-        "输出：中间产物与日志",
-        "人工审核并记录未验证项"
+        "接入已有模型或 Agent 调用",
+        "记录输入、输出与 trace",
+        "对调用结果进行评估",
+        "故障恢复由上游系统承担"
       ],
       "start_command": "按自托管文档启动后，将样题应用接入 trace 并检查节点耗时及结果。",
       "trial_instruction": "输入：一份脱敏的原创 8cm 桌面角色摆件 brief。动作：按官方部署文档启动并接入已有的规格生成调用，检查 trace 是否记录输入、输出及错误；结果是评估记录。 通过条件：保存本项目实际生成的中间文件或日志，写明模型位置、人工操作及未完成步骤。",
